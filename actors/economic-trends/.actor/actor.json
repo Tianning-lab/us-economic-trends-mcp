@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "us-economic-trends",
+  "title": "US Inflation, Jobs and Interest Rate Trends",
+  "description": "Calculated US inflation, hiring and Treasury yield trends with medians, ranges and plain-English explanations. Includes yield-curve inversion analysis and a fixed sample.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "..",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "usesStandbyMode": false
+}

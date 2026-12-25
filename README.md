@@ -20,7 +20,29 @@ Responses include the current calculated measure, median, mean, range, percentil
 
 ## Price
 
-US$0.01 per successful analytics request, or 0.01 USDC on the agent-payment channel when available. Catalog and the fixed sample are free. Publication and billing activation depend on each platform; a listing does not imply inclusion in every assistant's default tool search.
+US$0.01 per successful analytics request, or 0.01 USDC on Base through x402. Catalog and the fixed sample have no analytics fee. RapidAPI has a 500,000-request monthly hard cap and a separate bandwidth platform fee above 10 GB. Apify platform usage costs may also apply. Directory inclusion does not imply inclusion in every assistant's default tool search.
+
+## Get access
+
+- [RapidAPI subscription](https://rapidapi.com/NWCA/api/us-inflation-jobs-and-interest-rate-trends/pricing): $0/month plus $0.01 per successful analysis.
+- [Apify Actor](https://apify.com/nwca/us-economic-trends): select live mode for refreshed analytics; $0.01 per successful query event.
+- [Postman public workspace](https://www.postman.com/martian-water-7091520/nwca-us-inflation-jobs-and-interest-rate-trends/overview): collection and integration examples.
+- [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.nwc-advisory.api%2Fus-economic-trends/versions/latest): remote server metadata.
+- Coinbase x402 discovery indexes three paid resources: `/agent-payments/economic/summary`, `/agent-payments/economic/indicator`, and `/agent-payments/economic/yield-curve` on `https://api.nwc-advisory.com`. Each costs 0.01 USDC on Base. An x402-aware client obtains the payment requirements from the HTTP 402 response.
+
+## First paid analysis with RapidAPI
+
+Subscribe, then store your key privately in the `RAPIDAPI_KEY` environment variable. In a POSIX shell:
+
+```sh
+curl --fail --get \
+  'https://us-inflation-jobs-and-interest-rate-trends.p.rapidapi.com/indicators/payroll_employment/analysis' \
+  --data-urlencode 'window=12' \
+  -H "X-RapidAPI-Key: $RAPIDAPI_KEY" \
+  -H 'X-RapidAPI-Host: us-inflation-jobs-and-interest-rate-trends.p.rapidapi.com'
+```
+
+Keep the response's observation date, units and completeness warnings alongside its summary. This request compares monthly hiring with a 12-month window; it does not forecast employment.
 
 ## Try the free example
 

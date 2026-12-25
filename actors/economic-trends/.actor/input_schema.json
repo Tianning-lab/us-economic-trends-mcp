@@ -1,0 +1,69 @@
+{
+  "title": "US economic trend analysis",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "enum": [
+        "sample",
+        "live"
+      ],
+      "default": "sample",
+      "editor": "select",
+      "description": "Sample is a fixed inflation example without a query fee. Live returns refreshed calculations for $0.01 per successful query."
+    },
+    "operation": {
+      "title": "Analysis",
+      "description": "Choose a category summary, a single indicator or Treasury yield-curve analysis.",
+      "type": "string",
+      "enum": [
+        "summary",
+        "indicator",
+        "yield-curve"
+      ],
+      "default": "summary",
+      "editor": "select"
+    },
+    "category": {
+      "title": "Summary category",
+      "description": "Select the measures to include when Analysis is summary.",
+      "type": "string",
+      "enum": [
+        "all",
+        "inflation",
+        "jobs",
+        "interest_rates"
+      ],
+      "default": "all",
+      "editor": "select"
+    },
+    "indicator": {
+      "title": "Indicator",
+      "description": "Select the measure to analyze when Analysis is indicator.",
+      "type": "string",
+      "enum": [
+        "consumer_prices",
+        "core_consumer_prices",
+        "unemployment_rate",
+        "payroll_employment",
+        "treasury_2_year",
+        "treasury_10_year",
+        "treasury_30_year"
+      ],
+      "default": "payroll_employment",
+      "editor": "select"
+    },
+    "window": {
+      "title": "Comparison window (optional)",
+      "type": "integer",
+      "editor": "number",
+      "description": "Monthly: 6, 12 or 24 calendar months. Daily/yield curve: 42, 63, 126 or 252 source observations. Omit for default 12 monthly or 63 daily."
+    }
+  },
+  "required": [
+    "mode",
+    "operation"
+  ]
+}

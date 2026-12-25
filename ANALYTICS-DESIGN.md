@@ -1,6 +1,6 @@
 # US Inflation, Jobs and Interest Rate Trends API
 
-Publisher: NWCA. Publication paused while the analytics product replaces the initial observation-serving design.
+Publisher: NWCA. The deployed analytics product replaces the initial observation-serving design.
 
 The product answers economic questions with calculated statistics and explanations. Public REST and MCP interfaces do not return raw historical arrays. Internal observations remain available to the calculation engine.
 

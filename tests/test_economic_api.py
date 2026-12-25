@@ -57,6 +57,10 @@ def test_auth_fail_closed_and_separate_provider_credentials(snapshot,tmp_path,mo
         assert c.get('/economic-data/summary',headers={'Authorization':'Bearer test-token'}).status_code==200
         assert c.get('/economic-data/summary',headers={'x-rapidapi-proxy-secret':'wrong'}).status_code==401
         assert c.get('/economic-data/summary',headers={'x-rapidapi-proxy-secret':'proxy-token'}).status_code==200
+        assert c.get('/economic-data/summary',headers={'x-rapidapi-proxy-secret':'proxy-token'}).headers['x-rapidapi-billing']=='Analytics=1'
+        for path in ('/summary','/sample','/indicators','/health'):
+            assert c.get('/economic-data'+path).headers['x-rapidapi-billing']=='Analytics=0'
+        assert c.get('/economic-data/indicators/no-such-series/analysis',headers={'Authorization':'Bearer test-token'}).headers['x-rapidapi-billing']=='Analytics=0'
         assert c.get('/economic-data/indicators/no-such-series/analysis',headers={'Authorization':'Bearer test-token'}).status_code==422
 
 def test_bls_annual_average_excluded():

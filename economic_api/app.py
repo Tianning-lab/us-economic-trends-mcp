@@ -16,6 +16,14 @@ async def lifespan(app):
 app=FastAPI(title=TITLE,version='1.0.0',description='Calculated US inflation, hiring, unemployment and interest rate trends, historical medians, ranges and percentile ranks. Plain-English summaries with explicit windows, dates, source attribution and missing-data warnings. Direct BLS and US Treasury sources. Descriptive analytics, not forecasts; no raw time-series downloads.',docs_url=PREFIX+'/docs',openapi_url=PREFIX+'/openapi.json',redoc_url=None,lifespan=lifespan)
 api_key=APIKeyHeader(name='X-RapidAPI-Proxy-Secret',auto_error=False,description='Provider gateway credential. Buyers authenticate to RapidAPI using their own X-RapidAPI-Key, or use a paid channel.')
 
+@app.middleware('http')
+async def successful_analytics_billing(request:Request,call_next):
+    response=await call_next(request)
+    path=request.url.path
+    paid=(path in (PREFIX+'/summary',PREFIX+'/yield-curve') or (path.startswith(PREFIX+'/indicators/') and path.endswith('/analysis')))
+    response.headers['X-RapidAPI-Billing']='Analytics='+('1' if paid and request.method=='GET' and response.status_code==200 else '0')
+    return response
+
 def require_access(request:Request,_=Depends(api_key)):
     if not auth.channel(request.headers):raise HTTPException(401,'Use your RapidAPI subscription or connected paid channel. Catalog, documentation and sample are free.')
 

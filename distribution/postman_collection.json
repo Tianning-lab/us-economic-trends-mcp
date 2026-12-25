@@ -7,7 +7,7 @@
   "variable": [
     {
       "key": "rapidapiHost",
-      "value": ""
+      "value": "us-inflation-jobs-and-interest-rate-trends.p.rapidapi.com"
     },
     {
       "key": "rapidapiKey",
