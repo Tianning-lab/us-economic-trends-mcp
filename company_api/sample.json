@@ -1,0 +1,649 @@
+{
+  "product": "Company Revenue, Profit and Cash Flow Trends",
+  "company": {
+    "symbol": "AAPL",
+    "cik": 320193,
+    "name": "Apple"
+  },
+  "summary": "Apple: fiscal year ended 2026-09-26. Revenue changed +15.06% against the comparable prior period in the same filing. Net profit margin was 27.60%.",
+  "metrics": {
+    "revenue": {
+      "latest": {
+        "value": 478834000000,
+        "units": "USD",
+        "formula": "Reported annual value",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "reported_value": 478834000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 394328000000,
+      "minimum": 383285000000,
+      "maximum": 478834000000,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 62673000000,
+      "change_units": "USD",
+      "direction": "increasing"
+    },
+    "net_income": {
+      "latest": {
+        "value": 132175000000,
+        "units": "USD",
+        "formula": "Reported annual value",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:NetIncomeLoss",
+            "reported_value": 132175000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 99803000000,
+      "minimum": 93736000000,
+      "maximum": 132175000000,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 20165000000,
+      "change_units": "USD",
+      "direction": "increasing"
+    },
+    "operating_income": {
+      "latest": {
+        "value": 158063000000,
+        "units": "USD",
+        "formula": "Reported annual value",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:OperatingIncomeLoss",
+            "reported_value": 158063000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 123216000000,
+      "minimum": 114301000000,
+      "maximum": 158063000000,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 25013000000,
+      "change_units": "USD",
+      "direction": "increasing"
+    },
+    "operating_cash_flow": {
+      "latest": {
+        "value": 145097000000,
+        "units": "USD",
+        "formula": "Reported annual value",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "reported_value": 145097000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 118254000000,
+      "minimum": 110543000000,
+      "maximum": 145097000000,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 33615000000,
+      "change_units": "USD",
+      "direction": "increasing"
+    },
+    "capital_expenditure": {
+      "latest": {
+        "value": 9041000000,
+        "units": "USD",
+        "formula": "Reported annual value",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "reported_value": 9041000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 10708000000,
+      "minimum": 9041000000,
+      "maximum": 12715000000,
+      "valid_periods": 5,
+      "latest_minus_previous_period": -3674000000,
+      "change_units": "USD",
+      "direction": "decreasing"
+    },
+    "assets": {
+      "latest": {
+        "value": 404548000000,
+        "units": "USD",
+        "formula": "Reported fiscal year-end value",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:Assets",
+            "reported_value": 404548000000,
+            "units": "USD",
+            "period_start": null,
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 381894500000.0,
+      "minimum": 359241000000,
+      "maximum": 404548000000,
+      "valid_periods": 2,
+      "latest_minus_previous_period": 45307000000,
+      "change_units": "USD",
+      "direction": "increasing"
+    },
+    "liabilities": {
+      "latest": {
+        "value": 292455000000,
+        "units": "USD",
+        "formula": "Reported fiscal year-end value",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:Liabilities",
+            "reported_value": 292455000000,
+            "units": "USD",
+            "period_start": null,
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 288981500000.0,
+      "minimum": 285508000000,
+      "maximum": 292455000000,
+      "valid_periods": 2,
+      "latest_minus_previous_period": 6947000000,
+      "change_units": "USD",
+      "direction": "increasing"
+    },
+    "cash": {
+      "latest": {
+        "value": 36305000000,
+        "units": "USD",
+        "formula": "Reported fiscal year-end value",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "reported_value": 36305000000,
+            "units": "USD",
+            "period_start": null,
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 36119500000.0,
+      "minimum": 35934000000,
+      "maximum": 36305000000,
+      "valid_periods": 2,
+      "latest_minus_previous_period": 371000000,
+      "change_units": "USD",
+      "direction": "increasing"
+    },
+    "net_profit_margin": {
+      "latest": {
+        "value": 27.603512,
+        "units": "percent",
+        "formula": "net_income / revenue * 100",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:NetIncomeLoss",
+            "reported_value": 132175000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          },
+          {
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "reported_value": 478834000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 25.309641,
+      "minimum": 23.971256,
+      "maximum": 27.603512,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 0.688448,
+      "change_units": "percentage points",
+      "direction": "increasing"
+    },
+    "operating_profit_margin": {
+      "latest": {
+        "value": 33.009978,
+        "units": "percent",
+        "formula": "operating_income / revenue * 100",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:OperatingIncomeLoss",
+            "reported_value": 158063000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          },
+          {
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "reported_value": 478834000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 31.510223,
+      "minimum": 29.821412,
+      "maximum": 33.009978,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 1.039178,
+      "change_units": "percentage points",
+      "direction": "increasing"
+    },
+    "operating_cash_flow_margin": {
+      "latest": {
+        "value": 30.302151,
+        "units": "percent",
+        "formula": "operating_cash_flow / revenue * 100",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "reported_value": 145097000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          },
+          {
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "reported_value": 478834000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 30.241283,
+      "minimum": 26.78819,
+      "maximum": 30.977004,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 3.513961,
+      "change_units": "percentage points",
+      "direction": "increasing"
+    },
+    "liabilities_to_assets": {
+      "latest": {
+        "value": 72.291792,
+        "units": "percent",
+        "formula": "liabilities / assets * 100",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:Liabilities",
+            "reported_value": 292455000000,
+            "units": "USD",
+            "period_start": null,
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          },
+          {
+            "concept": "us-gaap:Assets",
+            "reported_value": 404548000000,
+            "units": "USD",
+            "period_start": null,
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 75.883565,
+      "minimum": 72.291792,
+      "maximum": 79.475338,
+      "valid_periods": 2,
+      "latest_minus_previous_period": -7.183546,
+      "change_units": "percentage points",
+      "direction": "decreasing"
+    },
+    "free_cash_flow": {
+      "latest": {
+        "value": 136056000000,
+        "units": "USD",
+        "formula": "operating_cash_flow - capital_expenditure",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "reported_value": 145097000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          },
+          {
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "reported_value": 9041000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 108807000000,
+      "minimum": 98767000000,
+      "maximum": 136056000000,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 37289000000,
+      "change_units": "USD",
+      "direction": "increasing"
+    },
+    "free_cash_flow_margin": {
+      "latest": {
+        "value": 28.414022,
+        "units": "percent",
+        "formula": "(operating_cash_flow - capital_expenditure) / revenue * 100",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "reported_value": 145097000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          },
+          {
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "reported_value": 9041000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          },
+          {
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "reported_value": 478834000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 27.825386,
+      "minimum": 23.732882,
+      "maximum": 28.414022,
+      "valid_periods": 5,
+      "latest_minus_previous_period": 4.68114,
+      "change_units": "percentage points",
+      "direction": "increasing"
+    },
+    "revenue_growth": {
+      "latest": {
+        "value": 15.059797,
+        "units": "percent",
+        "formula": "(current annual revenue / prior annual revenue - 1) * 100",
+        "status": "available",
+        "reason": null,
+        "evidence": [
+          {
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "reported_value": 478834000000,
+            "units": "USD",
+            "period_start": "2025-09-28",
+            "period_end": "2026-09-26",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          },
+          {
+            "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "reported_value": 416161000000,
+            "units": "USD",
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "accession": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+            "reported_value_changed_across_filings": false,
+            "change_note": null
+          }
+        ]
+      },
+      "median": 10.742655,
+      "minimum": 6.425512,
+      "maximum": 15.059797,
+      "valid_periods": 2,
+      "latest_minus_previous_period": 8.634285,
+      "change_units": "percentage points",
+      "direction": "increasing"
+    }
+  },
+  "coverage": {
+    "requested_annual_periods": 5,
+    "used_annual_periods": 5,
+    "start": "2021-09-26",
+    "end": "2026-09-26",
+    "missing_latest_metrics": []
+  },
+  "annual_trends": [
+    {
+      "period_start": "2021-09-26",
+      "period_end": "2022-09-24",
+      "revenue_growth_percent": null,
+      "net_profit_margin_percent": 25.309641,
+      "free_cash_flow_margin_percent": 28.261498
+    },
+    {
+      "period_start": "2022-09-25",
+      "period_end": "2023-09-30",
+      "revenue_growth_percent": null,
+      "net_profit_margin_percent": 25.306234,
+      "free_cash_flow_margin_percent": 25.981711
+    },
+    {
+      "period_start": "2023-10-01",
+      "period_end": "2024-09-28",
+      "revenue_growth_percent": null,
+      "net_profit_margin_percent": 23.971256,
+      "free_cash_flow_margin_percent": 27.825386
+    },
+    {
+      "period_start": "2024-09-29",
+      "period_end": "2025-09-27",
+      "revenue_growth_percent": 6.425512,
+      "net_profit_margin_percent": 26.915064,
+      "free_cash_flow_margin_percent": 23.732882
+    },
+    {
+      "period_start": "2025-09-28",
+      "period_end": "2026-09-26",
+      "revenue_growth_percent": 15.059797,
+      "net_profit_margin_percent": 27.603512,
+      "free_cash_flow_margin_percent": 28.414022
+    }
+  ],
+  "source": {
+    "provider": "US Securities and Exchange Commission",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+    "retrieved_at": "2026-12-25T19:47:33.941599+00:00",
+    "source_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+    "cache_age_hours": 0.11,
+    "cache_stale": false,
+    "notice": "Original SEC filing data is freely available. NWCA charges for calculated analytics and API delivery."
+  },
+  "warnings": [
+    "Annual reporting only; recent quarterly results are not included.",
+    "Free cash flow is NWCA operating cash flow minus reported PP&E purchases, not necessarily management adjusted free cash flow.",
+    "Liabilities include non-debt obligations; liabilities/assets is not debt/assets.",
+    "Historical medians use available supported fiscal periods; different industries are not interchangeable peers."
+  ],
+  "receipt": {
+    "methodology_version": "1.0.0",
+    "symbol": "AAPL",
+    "years": 5,
+    "filed_before": "2026-12-25",
+    "source_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+    "calculation_id": "ab1b134ac0f507191d66c0277c3d34f7c316a9b7874a58a9123c66e0e1d7fc38"
+  },
+  "filing_cutoff_note": "Filters facts by filing date in the currently retrieved SEC snapshot. Not a complete historical point-in-time database; no acceptance-time or withdrawn-filing reconstruction.",
+  "sample_notice": "Fixed dated example, not refreshed live output."
+}

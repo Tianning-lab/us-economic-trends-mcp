@@ -7,8 +7,11 @@ def coverage():
     for symbol,item in COMPANIES.items():
         try:
             snap=load(symbol)
-            available=bool(analytics.candidates(snap,'revenue','9999-12-31'))
-            companies.append({'symbol':symbol,**item,'available':available,'retrieved_at':snap['retrieved_at']})
+            analysis=analytics.calculate(symbol,snapshot=snap)
+            missing=analysis['coverage']['missing_latest_metrics']
+            companies.append({'symbol':symbol,**item,'available':True,'retrieved_at':snap['retrieved_at'],
+                              'annual_period_end':analysis['coverage']['end'],'missing_metrics':missing,
+                              'available_metrics':[k for k in analysis['metrics'] if k not in missing]})
         except UnavailableError:companies.append({'symbol':symbol,**item,'available':False})
     return {'product':TITLE,'methodology_version':VERSION,'companies':companies,'price_usd':'0.01',
             'frequency':'annual filings, refreshed daily','data_source':'Free public SEC company facts; no market price feed.',

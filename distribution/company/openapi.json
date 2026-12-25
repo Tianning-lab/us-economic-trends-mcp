@@ -25,6 +25,26 @@
         }
       }
     },
+    "/company-financials/sample": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Sample",
+        "description": "Free fixed dated company analysis example. Not refreshed live output.",
+        "operationId": "getCompanyFinancialSample",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/company-financials/health": {
       "get": {
         "tags": [

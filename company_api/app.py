@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import json
 from pathlib import Path
 from fastapi import FastAPI,Request,Depends,HTTPException,Query
 from fastapi.responses import JSONResponse,HTMLResponse,PlainTextResponse
@@ -31,6 +32,10 @@ async def unavailable(request,exc):return JSONResponse({'error':str(exc),'charge
 
 @app.get(PREFIX+'/coverage',tags=['Discovery'],operation_id='listCompanyFinancialCoverage')
 def coverage():return service.coverage()
+@app.get(PREFIX+'/sample',tags=['Discovery'],operation_id='getCompanyFinancialSample')
+def sample():
+    """Free fixed dated company analysis example. Not refreshed live output."""
+    return json.loads((Path(__file__).parent/'sample.json').read_text(encoding='utf8'))
 @app.get(PREFIX+'/health',tags=['Discovery'])
 def health():
     cov=service.coverage();n=sum(x['available'] for x in cov['companies'])

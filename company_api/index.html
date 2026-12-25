@@ -2,7 +2,9 @@
 <small>NWCA · Company analytics for developers and AI agents</small>
 <h1>Company Revenue, Profit and Cash Flow Trends API</h1>
 <p>Is revenue growing? Are margins improving? Does operating cash flow cover capital expenditure? Get annual financial trends, historical medians and explanations, with evidence from SEC filings.</p>
-<p><a href="docs">API documentation</a> · <a href="coverage">Free company coverage</a> · <a href="openapi.json">OpenAPI</a></p>
+<p><a href="docs">API documentation</a> · <a href="coverage">Free company coverage</a> · <a href="sample">Free dated example</a> · <a href="openapi.json">OpenAPI</a></p>
+<p><a href="https://apify.com/nwca/company-financial-trends">Run on Apify</a> · <a href="https://github.com/Tianning-lab/us-economic-trends-mcp/blob/main/COMPANY-FINANCIAL-TRENDS.md">Integration guide and methodology</a></p>
+<p>Pay per call through Coinbase x402: <code>/agent-payments/company/analysis?symbol=AAPL</code> or <code>/agent-payments/company/compare?symbols=AAPL,MSFT</code> on this domain. Each successful analysis costs 0.01 USDC on Base. Use an x402-aware client to handle the payment challenge.</p>
 <h2>Calculations you can inspect</h2>
 <ul><li>Matching fiscal periods and filing references for margins and annual growth.</li><li>Revenue growth, net and operating margins, cash flow and liabilities/assets.</li><li>Historical medians, ranges, change direction and explicit missing values.</li><li>Flags when a reported value changes between filings, without assuming every change is a formal restatement.</li><li>Source snapshot identifier and versioned calculation receipt.</li></ul>
 <h2>Coverage and price</h2><p>Launch companies: Apple, Microsoft, Amazon, Alphabet, Meta, NVIDIA, Walmart and Costco. Annual US-GAAP data only; SEC snapshots refreshed daily. $0.01 per successful company analysis or comparison of up to three supported companies through a configured paid channel. Coverage and documentation are free.</p>

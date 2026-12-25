@@ -2,6 +2,8 @@
 
 **Publisher: NWCA.** Calculated economic trends, medians and plain-English explanations for applications and AI agents.
 
+Also available: [Company Revenue, Profit and Cash Flow Trends](COMPANY-FINANCIAL-TRENDS.md), calculated from free SEC filings with source evidence, revision flags and annual comparisons.
+
 - [Documentation](https://api.nwc-advisory.com/economic-data/docs)
 - [Free fixed analytics sample](https://api.nwc-advisory.com/economic-data/sample)
 - [Coverage](https://api.nwc-advisory.com/economic-data/indicators)

@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "NWCA Company Revenue Profit and Cash Flow Trends",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Free coverage and fixed sample; live company analytics through the Apify Actor at $0.01 per successful event. Store your Apify token privately. No source-data subscription is required."
+  },
+  "variable": [
+    {
+      "key": "apifyToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Free company coverage and missing metrics",
+      "request": {
+        "method": "GET",
+        "url": "https://api.nwc-advisory.com/company-financials/coverage"
+      }
+    },
+    {
+      "name": "Free dated company sample",
+      "request": {
+        "method": "GET",
+        "url": "https://api.nwc-advisory.com/company-financials/sample"
+      }
+    },
+    {
+      "name": "Paid company analysis via Apify",
+      "request": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nwca~company-financial-trends/run-sync-get-dataset-items?maxTotalChargeUsd=0.01&timeout=60&memory=128",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"live\",\n  \"operation\": \"analysis\",\n  \"symbol\": \"AAPL\",\n  \"years\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

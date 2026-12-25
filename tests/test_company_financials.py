@@ -74,6 +74,9 @@ def test_company_auth_and_success_only_billing(company,tmp_path,monkeypatch):
     monkeypatch.setattr(analytics,'load',lambda symbol:company)
     cfg=tmp_path/'channels.json';cfg.write_text(json.dumps({'tokens':{'test':'test-only'}}));monkeypatch.setenv('COMPANY_CHANNEL_CONFIG',str(cfg))
     with TestClient(app) as client:
+        sample=client.get('/company-financials/sample')
+        assert sample.status_code==200 and sample.headers['x-rapidapi-billing']=='Analytics=0'
+        assert 'sample_notice' in sample.json()
         assert client.get('/company-financials/analysis?symbol=AAPL').status_code==401
         headers={'Authorization':'Bearer test-only'}
         r=client.get('/company-financials/analysis?symbol=AAPL',headers=headers)

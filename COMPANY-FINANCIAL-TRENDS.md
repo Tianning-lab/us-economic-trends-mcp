@@ -8,6 +8,7 @@ Launch coverage: AAPL, MSFT, AMZN, GOOGL, META, NVDA, WMT and COST. Annual filin
 
 - Website: https://api.nwc-advisory.com/company-financials/
 - Free coverage: https://api.nwc-advisory.com/company-financials/coverage
+- Free fixed example: https://api.nwc-advisory.com/company-financials/sample
 - OpenAPI: https://api.nwc-advisory.com/company-financials/openapi.json
 - Documentation: https://api.nwc-advisory.com/company-financials/docs
 - Streamable HTTP MCP: https://api.nwc-advisory.com/company-financials/mcp
@@ -17,6 +18,12 @@ Launch coverage: AAPL, MSFT, AMZN, GOOGL, META, NVDA, WMT and COST. Annual filin
 `GET /compare?symbols=AAPL,MSFT&years=5` compares two or three companies and flags fiscal-period mismatches. This does not rank securities or imply that the companies are industry peers.
 
 Paid origin routes require a configured provider Bearer credential or gateway authentication. Public marketplace availability is documented separately; a live origin does not itself mean a marketplace subscription is active.
+
+Paid access is live on [Apify](https://apify.com/nwca/company-financial-trends). Choose `mode: live` for a refreshed analysis; sample mode has no analytics event fee.
+
+Coinbase x402 endpoints are `https://api.nwc-advisory.com/agent-payments/company/analysis?symbol=AAPL` and `https://api.nwc-advisory.com/agent-payments/company/compare?symbols=AAPL,MSFT`. Each costs 0.01 USDC on Base. An x402-aware client reads the payment requirements from the HTTP 402 response. Both activation payments were verified; they are publisher tests, not customer revenue.
+
+The official MCP Registry entry is `com.nwc-advisory.api/company-financial-trends`. Direct MCP analytics require configured paid credentials; Apify users can access the Actor through Apify's MCP integration. A public directory listing does not grant free paid-tool access.
 
 ## What differentiates the calculations
 
