@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "company-financial-trends",
+  "title": "Company Revenue, Profit and Cash Flow Trends",
+  "description": "Annual company financial trends, historical medians and filing evidence from public SEC data.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "..",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "usesStandbyMode": false
+}

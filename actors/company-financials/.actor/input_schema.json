@@ -1,0 +1,72 @@
+{
+  "title": "Company financial analysis",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "enum": [
+        "sample",
+        "live"
+      ],
+      "default": "sample",
+      "editor": "select",
+      "description": "Fixed sample has no analytics fee; live analysis costs $0.01 per successful query."
+    },
+    "operation": {
+      "title": "Analysis",
+      "type": "string",
+      "enum": [
+        "analysis",
+        "compare"
+      ],
+      "default": "analysis",
+      "editor": "select",
+      "description": "Analyze one company or compare two or three companies."
+    },
+    "symbol": {
+      "title": "Company",
+      "type": "string",
+      "enum": [
+        "AAPL",
+        "MSFT",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "NVDA",
+        "WMT",
+        "COST"
+      ],
+      "default": "AAPL",
+      "editor": "select",
+      "description": "Company ticker for a single analysis."
+    },
+    "symbols": {
+      "title": "Companies to compare",
+      "type": "string",
+      "default": "AAPL,MSFT",
+      "editor": "textfield",
+      "description": "Two or three supported ticker symbols separated by commas; used for compare."
+    },
+    "years": {
+      "title": "Annual comparison periods",
+      "type": "integer",
+      "default": 5,
+      "minimum": 2,
+      "maximum": 10,
+      "editor": "number",
+      "description": "Number of supported annual fiscal periods; incomplete coverage is reported."
+    },
+    "filed_before": {
+      "title": "Filing cutoff (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "YYYY-MM-DD. Filters current SEC snapshot; not a complete point-in-time database."
+    }
+  },
+  "required": [
+    "mode",
+    "operation"
+  ]
+}
