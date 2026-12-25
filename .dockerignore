@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!economic_api/
+!economic_api/**
+economic_api/__pycache__/
+economic_api/**/*.pyc
