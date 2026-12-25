@@ -34,7 +34,7 @@ async def main():
         mode,operation,path,query=prepare(await Actor.get_input() or {})
         if mode=='sample':
             payload=json.loads(Path('sample.json').read_text())
-            await Actor.push_data({'mode':'sample','operation':'fixed-earnings-count-example','result':payload})
+            await Actor.push_data({'mode':'sample','operation':'fixed-earnings-share-example','result':payload})
             return
         billing()
         token=os.environ.get('NWCA_EARNINGS_TOKEN','').strip()

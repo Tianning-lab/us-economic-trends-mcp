@@ -1,34 +1,43 @@
 {
-  "product": "Quarterly Earnings Growth Company Count API",
+  "product": "Share of Companies With Growing Earnings API",
   "comparison": "year_over_year",
   "include_derived_fourth_quarters": true,
+  "primary_metric": {
+    "field": "increasing_share_percent",
+    "unit": "percent",
+    "formula": "100 * companies_with_increasing_earnings / comparable_companies",
+    "weighting": "Equal weight per eligible SEC CIK; not market-cap weighted.",
+    "change_unit": "percentage points",
+    "denominator": "Companies with valid, comparable current and comparison quarterly earnings; unavailable comparisons are excluded, not treated as non-growing.",
+    "empty_denominator": "null, never zero percent"
+  },
   "earnings_definition": "Reported net income attributable to parent, with consolidated profit/loss fallback; current and comparison concept and currency must match. Loss narrowing counts as increasing and is separately identified.",
   "universe": "All entities in the SEC company-facts bulk archive scanned, without a current-listed-company filter. Counts cover supported standard earnings tags and comparable quarterly periods, not every company worldwide or every filer.",
-  "methodology_version": "1.0.0",
+  "methodology_version": "1.1.0",
   "source": {
     "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
     "sha256": "2f8295dabdc63e1f60d64e0886c16ef11b44d6afd17f36ed40b5241b94953609",
     "retrieved_at": "2026-12-25T20:15:13.201371+00:00",
-    "age_days": 0.005,
+    "age_days": 0.016,
     "stale": false
   },
   "warnings": [
-    "Latest-retrieved filing values, not historical information-availability vintages. Counts can change after amendments.",
+    "Latest-retrieved filing values, not historical information-availability vintages. Shares and counts can change after amendments.",
     "Fiscal quarters are mapped to the nearest calendar quarter-end within 45 days; companies do not share identical reporting dates.",
     "Annual minus nine-month derived quarters may combine different filings and revision bases; use include_derived=false for direct-only comparisons.",
-    "Reporting coverage varies across quarters. Read the denominator, growth share and matched-cohort change.",
+    "Reporting coverage varies across quarters. Percentages normalize group size but not changes in company composition; inspect the denominator and matched-cohort percentage-point change.",
     "No EPS, consensus estimates or stock prices are used. Raw company financial feeds are not returned."
   ],
   "result": {
     "quarter": "2026Q3",
     "comparison_quarter": "2025Q3",
+    "increasing_share_percent": 57.8282,
     "companies_with_increasing_earnings": 2929,
     "companies_with_decreasing_earnings": 2133,
     "companies_with_unchanged_earnings": 3,
     "comparable_companies": 5065,
     "reported_with_supported_earnings_concept": 5399,
     "unavailable_comparisons": 334,
-    "increasing_share_percent": 57.8282,
     "profitable_and_increasing": 2084,
     "loss_narrowing_but_still_negative": 845,
     "loss_to_profit_turnarounds": 526,
@@ -39,18 +48,23 @@
       "no_unambiguous_standalone_quarter": 38,
       "incomparable_period_lengths": 14
     },
+    "change_in_increasing_share_pp_vs_previous_quarter": 0.9057,
+    "change_in_increasing_share_pp_vs_year_ago": 2.8339,
     "change_in_growing_company_count_vs_previous_quarter": -23,
     "change_in_growing_company_count_vs_year_ago": 22,
     "matched_cohort": {
+      "increasing_share_percent_now": 57.6065,
+      "increasing_share_percent_previous_quarter": 57.2617,
+      "change_in_increasing_share_pp": 0.3448,
       "companies": 4930,
       "growing_now": 2840,
       "growing_previous_quarter": 2823,
       "change": 17,
       "growing_entrants": 89,
       "growing_exits": 129,
-      "identity": "headline count change = matched-cohort change + growing entrants - growing exits"
+      "identity": "supporting count change = matched-cohort count change + growing entrants - growing exits"
     }
   },
-  "summary": "2026Q3: 2,929 of 5,065 comparable SEC reporters had higher quarterly earnings (year over year). Count change versus the previous quarter: -23.",
-  "sample_notice": "Fixed dated example generated from the source timestamp below; not a continuously refreshed free endpoint."
+  "summary": "2026Q3: 57.83% of comparable SEC reporters had higher quarterly earnings (year over year). Share change versus the previous quarter: +0.91 percentage points. Supporting coverage: 2,929 growing / 5,065 comparable companies.",
+  "sample_notice": "Fixed dated example; refreshed live analytics require a paid channel."
 }

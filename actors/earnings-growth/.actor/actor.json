@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "quarterly-earnings-growth-count",
-  "title": "Quarterly Earnings Growth Company Count",
-  "description": "Count SEC companies with growing quarterly earnings, and track 10 years of changes with reporting denominators and filing evidence.",
+  "title": "Share of Companies With Growing Earnings",
+  "description": "Share of comparable SEC companies with growing quarterly earnings, ten-year percentages, percentage-point changes and filing evidence.",
   "version": "0.1",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",

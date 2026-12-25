@@ -1,6 +1,12 @@
-# Quarterly Earnings Growth Company Count API
+# Share of Companies With Growing Earnings API
 
-Publisher: **NWCA**. Count companies reporting higher quarterly net income, then track the number and its change across **40 quarters**. $0.01 per successful request; a complete ten-year history is one request. Original SEC sources are free; NWCA charges for calculations and delivery.
+Publisher: **NWCA**. Measure the **percentage** of comparable companies reporting higher quarterly net income and track its change across **40 quarters**. $0.01 per successful request; a complete ten-year history is one request. Original SEC sources are free; NWCA charges for calculations and delivery.
+
+`earnings growth share (%) = 100 × growing companies / comparable companies`
+
+The headline field is `increasing_share_percent`. Changes appear as `change_in_increasing_share_pp_vs_previous_quarter` and `change_in_increasing_share_pp_vs_year_ago`, in **percentage points**, calculated before rounding. Moving from 55% to 58% is +3 percentage points. Each eligible CIK has equal weight; this is not weighted by market capitalization.
+
+Missing comparisons are excluded from the denominator. An empty denominator returns `null`, not 0%. Supporting counts remain available for audit and compatibility. Existing URLs and tool IDs are retained in version 1.1.
 
 ## What does “increasing earnings” mean?
 
@@ -18,11 +24,13 @@ Net income attributable to the parent is preferred (`us-gaap:NetIncomeLoss`, the
 - Comparisons require compatible period lengths and dates. Latest retrieved filings are used. **This is not a point-in-time investment backtesting dataset.** Historical results can change after amendments or later filings.
 - The most recent completed calendar-aligned quarter is the default, even while some companies have yet to report. Always inspect the denominator and missing-data counts.
 
-## More than a headline count
+## Reporting coverage and matched-company comparisons
 
-Every quarter contains increasing/decreasing/unchanged counts, comparable reporters, growth share, unavailable-comparison reasons, derived-quarter counts, and count changes versus the prior quarter/year. The matched-cohort decomposition explains:
+Every quarter leads with the growth percentage and includes percentage-point changes, increasing/decreasing/unchanged counts, comparable reporters, unavailable-comparison reasons and derived-quarter counts. The matched cohort reports current and previous shares with an identical group of companies and their percentage-point change. This helps distinguish changes in earnings from changes in group composition; percentages alone do not remove composition bias.
 
-`headline count change = change among shared eligible reporters + growing entrants − growing exits`
+The supporting count decomposition also explains:
+
+`supporting count change = change among shared eligible reporters + growing entrants − growing exits`
 
 This distinguishes changes in earnings from changes in reporting coverage. Membership is based on comparable reporters in two adjacent output quarters, not a fixed ten-year survivor cohort.
 

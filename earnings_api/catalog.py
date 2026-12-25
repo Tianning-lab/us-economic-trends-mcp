@@ -1,7 +1,7 @@
-TITLE='Quarterly Earnings Growth Company Count API'
+TITLE='Share of Companies With Growing Earnings API'
 PREFIX='/earnings-growth'
 BASE='https://api.nwc-advisory.com'+PREFIX
-VERSION='1.0.0'
+VERSION='1.1.0'
 SOURCE='https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip'
 CONCEPTS=[('us-gaap','NetIncomeLoss','net income attributable to parent'),
           ('ifrs-full','ProfitLossAttributableToOwnersOfParent','profit attributable to owners of parent'),

@@ -1,5 +1,5 @@
 {
-  "title": "Quarterly earnings growth count",
+  "title": "Share of companies with growing earnings",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -24,7 +24,7 @@
       ],
       "default": "latest",
       "editor": "select",
-      "description": "Latest count, entire 40-quarter history, or supporting company evidence."
+      "description": "Latest earnings-growth percentage, entire 40-quarter share history, or supporting company evidence."
     },
     "comparison": {
       "title": "Earnings comparison",

@@ -8,6 +8,13 @@ from .build import qindex,qlabel
 
 class InputError(ValueError):pass
 class UnavailableError(RuntimeError):pass
+
+def share(numerator,denominator):
+    return round(100*numerator/denominator,4) if denominator else None
+
+def share_change(now_count,now_total,prior_count,prior_total):
+    # Difference of unrounded proportions, expressed in percentage points.
+    return round(100*(now_count/now_total-prior_count/prior_total),4) if now_total and prior_total else None
 def quarter_index(label):
     if not isinstance(label,str) or not re.fullmatch(r'\d{4}Q[1-4]',label):raise InputError('Quarter must be YYYYQ1 through YYYYQ4.')
     return qindex(int(label[:4]),int(label[-1]))
@@ -55,10 +62,10 @@ def aggregate(snap,quarter,comparison,include_derived):
         if row['reason']:reasons[row['reason']]=reasons.get(row['reason'],0)+1
     increasing=[r for r in rows if r['status']=='increasing']
     return {'quarter':quarter,'comparison_quarter':qlabel(quarter_index(quarter)-(4 if comparison=='year_over_year' else 1)),
+            'increasing_share_percent':share(len(sets['increasing']),n),
             'companies_with_increasing_earnings':len(sets['increasing']),'companies_with_decreasing_earnings':len(sets['decreasing']),
             'companies_with_unchanged_earnings':len(sets['unchanged']),'comparable_companies':n,
             'reported_with_supported_earnings_concept':len(rows),'unavailable_comparisons':len(sets['unavailable']),
-            'increasing_share_percent':round(100*len(sets['increasing'])/n,4) if n else None,
             'profitable_and_increasing':sum(Decimal(r['current']['value'])>0 for r in increasing),
             'loss_narrowing_but_still_negative':sum(Decimal(r['current']['value'])<0 for r in increasing),
             'loss_to_profit_turnarounds':sum(Decimal(r['prior']['value'])<0<Decimal(r['current']['value']) for r in increasing),
@@ -76,36 +83,45 @@ def with_changes(snap,quarter,comparison,include_derived):
     previous,previous_sets,previous_eligible=aggregate(snap,qlabel(quarter_index(quarter)-1),comparison,include_derived)
     yearago,_,_=aggregate(snap,qlabel(quarter_index(quarter)-4),comparison,include_derived)
     shared=eligible&previous_eligible
+    current['change_in_increasing_share_pp_vs_previous_quarter']=share_change(len(sets['increasing']),len(eligible),previous['companies_with_increasing_earnings'],previous['comparable_companies'])
+    current['change_in_increasing_share_pp_vs_year_ago']=share_change(len(sets['increasing']),len(eligible),yearago['companies_with_increasing_earnings'],yearago['comparable_companies'])
     current['change_in_growing_company_count_vs_previous_quarter']=current['companies_with_increasing_earnings']-previous['companies_with_increasing_earnings']
     current['change_in_growing_company_count_vs_year_ago']=current['companies_with_increasing_earnings']-yearago['companies_with_increasing_earnings']
-    current['matched_cohort']={'companies':len(shared),'growing_now':len(sets['increasing']&shared),
+    current['matched_cohort']={'increasing_share_percent_now':share(len(sets['increasing']&shared),len(shared)),
+                               'increasing_share_percent_previous_quarter':share(len(previous_sets['increasing']&shared),len(shared)),
+                               'change_in_increasing_share_pp':share_change(len(sets['increasing']&shared),len(shared),len(previous_sets['increasing']&shared),len(shared)),
+                               'companies':len(shared),'growing_now':len(sets['increasing']&shared),
                                'growing_previous_quarter':len(previous_sets['increasing']&shared),
                                'change':len(sets['increasing']&shared)-len(previous_sets['increasing']&shared),
                                'growing_entrants':len(sets['increasing']-previous_eligible),'growing_exits':len(previous_sets['increasing']-eligible),
-                               'identity':'headline count change = matched-cohort change + growing entrants - growing exits'}
+                               'identity':'supporting count change = matched-cohort count change + growing entrants - growing exits'}
     return current
 
 def envelope(snap,comparison,include_derived):
     age=(datetime.now(timezone.utc)-datetime.fromisoformat(snap['retrieved_at'])).total_seconds()/86400
     return {'product':TITLE,'comparison':comparison,'include_derived_fourth_quarters':include_derived,
+            'primary_metric':{'field':'increasing_share_percent','unit':'percent','formula':'100 * companies_with_increasing_earnings / comparable_companies','weighting':'Equal weight per eligible SEC CIK; not market-cap weighted.','change_unit':'percentage points','denominator':'Companies with valid, comparable current and comparison quarterly earnings; unavailable comparisons are excluded, not treated as non-growing.','empty_denominator':'null, never zero percent'},
             'earnings_definition':'Reported net income attributable to parent, with consolidated profit/loss fallback; current and comparison concept and currency must match. Loss narrowing counts as increasing and is separately identified.',
             'universe':'All entities in the SEC company-facts bulk archive scanned, without a current-listed-company filter. Counts cover supported standard earnings tags and comparable quarterly periods, not every company worldwide or every filer.',
             'methodology_version':VERSION,'source':{'url':snap['source_url'],'sha256':snap['source_sha256'],'retrieved_at':snap['retrieved_at'],'age_days':round(max(age,0),3),'stale':age>2},
-            'warnings':['Latest-retrieved filing values, not historical information-availability vintages. Counts can change after amendments.',
+            'warnings':['Latest-retrieved filing values, not historical information-availability vintages. Shares and counts can change after amendments.',
                         'Fiscal quarters are mapped to the nearest calendar quarter-end within 45 days; companies do not share identical reporting dates.',
                         'Annual minus nine-month derived quarters may combine different filings and revision bases; use include_derived=false for direct-only comparisons.',
-                        'Reporting coverage varies across quarters. Read the denominator, growth share and matched-cohort change.',
+                        'Reporting coverage varies across quarters. Percentages normalize group size but not changes in company composition; inspect the denominator and matched-cohort percentage-point change.',
                         'No EPS, consensus estimates or stock prices are used. Raw company financial feeds are not returned.']}
 
 def latest(quarter=None,comparison='year_over_year',include_derived=True,snapshot=None):
     snap=snapshot or load();quarter=validate(snap,quarter,comparison);out=with_changes(snap,quarter,comparison,include_derived)
-    return {**envelope(snap,comparison,include_derived),'result':out,'summary':f"{quarter}: {out['companies_with_increasing_earnings']:,} of {out['comparable_companies']:,} comparable SEC reporters had higher quarterly earnings ({comparison.replace('_',' ')}). Count change versus the previous quarter: {out['change_in_growing_company_count_vs_previous_quarter']:+,}."}
+    value=out['increasing_share_percent'];change=out['change_in_increasing_share_pp_vs_previous_quarter']
+    headline=f'{value:.2f}%' if value is not None else 'Unavailable (no comparable reports)'
+    movement=f'{change:+.2f} percentage points' if change is not None else 'unavailable'
+    return {**envelope(snap,comparison,include_derived),'result':out,'summary':f"{quarter}: {headline} of comparable SEC reporters had higher quarterly earnings ({comparison.replace('_',' ')}). Share change versus the previous quarter: {movement}. Supporting coverage: {out['companies_with_increasing_earnings']:,} growing / {out['comparable_companies']:,} comparable companies."}
 
 def history(comparison='year_over_year',include_derived=True,snapshot=None):
     snap=snapshot or load();validate(snap,None,comparison);last=quarter_index(snap['latest_completed_quarter'])
     rows=[with_changes(snap,qlabel(i),comparison,include_derived) for i in range(last-39,last+1)]
     return {**envelope(snap,comparison,include_derived),'quarters':rows,'count':40,
-            'summary':'Ten years of quarterly growing-company counts, growth shares, changes and coverage-adjusted comparisons.'}
+            'summary':'Ten years of the percentage of companies with growing quarterly earnings, changes in percentage points, matched-cohort shares and supporting reporting counts.'}
 
 def members(quarter=None,comparison='year_over_year',include_derived=True,status='increasing',limit=25,offset=0,snapshot=None):
     snap=snapshot or load();quarter=validate(snap,quarter,comparison)
@@ -119,7 +135,7 @@ def members(quarter=None,comparison='year_over_year',include_derived=True,status
             output[key]=None if not value else {'start':value['start'],'end':value['end'],'concept':value['concept'],'currency':value['currency'],'method':value['method'],
                 'filings':[{'accession':x['accn'],'filed':x['filed'],'url':f"https://www.sec.gov/Archives/edgar/data/{int(r['cik'])}/{x['accn'].replace('-','')}/{x['accn']}-index.html"} for x in value['evidence']]}
         return output
-    return {**envelope(snap,comparison,include_derived),'quarter':quarter,'summary':'Contributors to the aggregate count, with filing references; no raw earnings series.',
+    return {**envelope(snap,comparison,include_derived),'quarter':quarter,'summary':'Companies supporting the earnings-growth proportion, with filing references; no raw earnings series.',
             'companies':[proof(r) for r in rows[offset:offset+limit]],'pagination':{'total':len(rows),'limit':limit,'offset':offset,'next_offset':offset+limit if offset+limit<len(rows) else None}}
 
 def coverage():

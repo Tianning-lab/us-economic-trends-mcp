@@ -11,7 +11,7 @@ from .mcp_server import mcp
 @asynccontextmanager
 async def lifespan(app):
     async with mcp.session_manager.run():yield
-app=FastAPI(title=TITLE,version=VERSION,description='Counts SEC reporting companies with increasing quarterly earnings and tracks changes over ten years. Includes reporting denominators, growth shares, matched-cohort changes and filing evidence. $0.01 per successful query. Original SEC data is free.',docs_url=PREFIX+'/docs',openapi_url=PREFIX+'/openapi.json',redoc_url=None,lifespan=lifespan)
+app=FastAPI(title=TITLE,version=VERSION,description='Measures the percentage of comparable SEC reporters with increasing quarterly earnings and its change over ten years. Changes are in percentage points; includes matched-cohort shares, denominators and filing evidence. $0.01 per successful query. Original SEC data is free.',docs_url=PREFIX+'/docs',openapi_url=PREFIX+'/openapi.json',redoc_url=None,lifespan=lifespan)
 key_header=APIKeyHeader(name='X-RapidAPI-Proxy-Secret',auto_error=False)
 def access(request:Request,key=Depends(key_header)):
     if not auth.allowed(request.headers):raise HTTPException(401,'Paid channel access required; coverage and sample are free.')
@@ -42,5 +42,5 @@ def contributors(quarter:str|None=Query(None,max_length=6),comparison:Comparison
 @app.get(PREFIX+'/',include_in_schema=False,response_class=HTMLResponse)
 def home():return (Path(__file__).parent/'index.html').read_text(encoding='utf8')
 @app.get(PREFIX+'/llms.txt',include_in_schema=False,response_class=PlainTextResponse)
-def llms():return f'# {TITLE}\nPublisher: NWCA\nDocs: {BASE}/docs\nCoverage: {BASE}/coverage\nMCP: {BASE}/mcp\nCount SEC companies with improving quarterly net income, and track 40 quarters of changes. Year-over-year default; quarter-over-quarter also supported. Counts include denominators, loss narrowing, matched-cohort changes, filing references and missing-data warnings. Historical latest revisions, not point-in-time vintages. $0.01 per successful analysis. SEC source is free.\n'
+def llms():return f'# {TITLE}\nPublisher: NWCA\nDocs: {BASE}/docs\nCoverage: {BASE}/coverage\nMCP: {BASE}/mcp\nMeasure the percentage of comparable SEC reporters with improving quarterly net income, and track 40 quarters of percentage-point changes. Year-over-year default; quarter-over-quarter also supported. Counts include denominators, loss narrowing, matched-cohort changes, filing references and missing-data warnings. Historical latest revisions, not point-in-time vintages. $0.01 per successful analysis. SEC source is free.\n'
 app.mount('/',mcp.streamable_http_app())

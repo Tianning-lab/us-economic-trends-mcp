@@ -10,9 +10,9 @@ PREFIX='/agent-payments/earnings'
 COMMON={'comparison':{'type':'string','enum':['year_over_year','quarter_over_quarter']},'include_derived':{'type':'boolean'}}
 QUARTER={'type':'string','pattern':r'^\d{4}Q[1-4]$'}
 DEFINITIONS={
- 'latest':{'description':'How many SEC companies reported higher quarterly net income? Counts, growth share, reporting coverage and matched-cohort change.','properties':{**COMMON,'quarter':QUARTER},'example':{'comparison':'year_over_year'}},
- 'history':{'description':'Forty quarters of growing-earnings company counts and changes, with comparable reporting denominators and matched-cohort decomposition.','properties':COMMON,'example':{'comparison':'year_over_year'}},
- 'contributors':{'description':'Audit companies behind an earnings-growth count with classifications and SEC filing references. No raw financial history.','properties':{**COMMON,'quarter':QUARTER,'status':{'type':'string','enum':['increasing','decreasing','unchanged','unavailable']},'limit':{'type':'integer','minimum':1,'maximum':100},'offset':{'type':'integer','minimum':0}},'example':{'status':'increasing','limit':25}},
+ 'latest':{'description':'What percentage of comparable SEC companies reported higher quarterly net income? Growth share, percentage-point changes and matched-cohort shares.','properties':{**COMMON,'quarter':QUARTER},'example':{'comparison':'year_over_year'}},
+ 'history':{'description':'Forty quarters of earnings-growth percentages and percentage-point changes, with matched-cohort shares and comparable reporting denominators.','properties':COMMON,'example':{'comparison':'year_over_year'}},
+ 'contributors':{'description':'Audit companies behind the earnings-growth proportion with classifications and SEC filing references. No raw financial history.','properties':{**COMMON,'quarter':QUARTER,'status':{'type':'string','enum':['increasing','decreasing','unchanged','unavailable']},'limit':{'type':'integer','minimum':1,'maximum':100},'offset':{'type':'integer','minimum':0}},'example':{'status':'increasing','limit':25}},
 }
 for d in DEFINITIONS.values():d['schema']={'type':'object','properties':d['properties'],'additionalProperties':False}
 def validate(key,items):
@@ -35,8 +35,8 @@ def install(app,routes,manifest,http_client,network,receiver,private):
     if not token:raise RuntimeError('Missing earnings channel credential.')
     for name,d in DEFINITIONS.items():
         path=PREFIX+'/'+name
-        desc='NWCA Quarterly Earnings Growth Company Count: '+d['description']+' Free SEC source; paid calculated analytics. Latest-revised values, calendar-aligned fiscal quarters. 0.01 USDC per successful query on Base.'
-        routes['GET '+path]=RouteConfig(accepts=[PaymentOption(scheme='exact',pay_to=receiver['address'],price='$0.01',network=network)],resource='https://api.nwc-advisory.com'+path,description=desc,mime_type='application/json',extensions=declare_discovery_extension(input=d['example'],input_schema=d['schema'],output=OutputConfig(example={'summary':'SEC quarterly earnings growth counts with reporting coverage'})))
+        desc='NWCA Share of Companies With Growing Earnings: '+d['description']+' Free SEC source; paid calculated analytics. Latest-revised values, calendar-aligned fiscal quarters. 0.01 USDC per successful query on Base.'
+        routes['GET '+path]=RouteConfig(accepts=[PaymentOption(scheme='exact',pay_to=receiver['address'],price='$0.01',network=network)],resource='https://api.nwc-advisory.com'+path,description=desc,mime_type='application/json',extensions=declare_discovery_extension(input=d['example'],input_schema=d['schema'],output=OutputConfig(example={'summary':'SEC earnings-growth percentages and percentage-point changes'})))
         manifest.append({'url':'https://api.nwc-advisory.com'+path,'method':'GET','operation':'earnings-'+name,'description':desc,'price_usdc':'0.01','mime_type':'application/json','example':d['example'],'input_schema':d['schema']})
     @app.middleware('http')
     async def earnings_guard(request,call_next):

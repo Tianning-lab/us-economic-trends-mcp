@@ -8,7 +8,7 @@ from mcp.types import ToolAnnotations
 from . import auth,analytics,service
 from .catalog import TITLE,BASE,PREFIX
 
-mcp=FastMCP(TITLE,website_url=BASE+'/',instructions='Count SEC reporters with growing quarterly net income; compare the count over 40 quarters. Use free coverage first. Preserve comparison basis, reporting denominator, aligned fiscal periods, revision basis and matched-cohort decomposition. Loss narrowing counts as improvement. Not EPS growth or earnings beats. Paid analytics cost $0.01 per successful query; do not retry payment failures automatically.',stateless_http=True,json_response=True,streamable_http_path=PREFIX+'/mcp',transport_security=TransportSecuritySettings(allowed_hosts=['api.nwc-advisory.com','127.0.0.1:*','localhost:*','testserver'],allowed_origins=['https://api.nwc-advisory.com']))
+mcp=FastMCP(TITLE,website_url=BASE+'/',instructions='Measure the share of comparable SEC reporters with growing quarterly net income; track the percentage and percentage-point changes over 40 quarters. Use free coverage first. Preserve comparison basis, reporting denominator, aligned fiscal periods, revision basis and matched-cohort decomposition. Loss narrowing counts as improvement. Not EPS growth or earnings beats. Paid analytics cost $0.01 per successful query; do not retry payment failures automatically.',stateless_http=True,json_response=True,streamable_http_path=PREFIX+'/mcp',transport_security=TransportSecuritySettings(allowed_hosts=['api.nwc-advisory.com','127.0.0.1:*','localhost:*','testserver'],allowed_origins=['https://api.nwc-advisory.com']))
 ANNOTATIONS=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=True)
 Comparison=Literal['year_over_year','quarter_over_quarter']
 async def call(operation,params,ctx):
@@ -29,14 +29,14 @@ def list_quarterly_earnings_count_coverage()->dict:
     return analytics.coverage()
 @mcp.tool(annotations=ANNOTATIONS)
 async def count_companies_with_growing_quarterly_earnings(ctx:Context,quarter:str|None=None,comparison:Comparison='year_over_year',include_derived:bool=True)->dict:
-    """How many companies reported increasing quarterly earnings? Latest completed calendar-aligned quarter by default; optional YYYYQ1..YYYYQ4. Returns growth count/share, eligible reporters, prior-quarter/year changes and matched-cohort change. Net income, not EPS or analyst surprises. One paid query."""
+    """What percentage of comparable companies reported increasing quarterly earnings? Latest completed calendar-aligned quarter by default; optional YYYYQ1..YYYYQ4. Returns the growth percentage, percentage-point changes, matched-cohort shares and supporting counts. Net income, not EPS or analyst surprises. One paid query."""
     return await call('latest',{'quarter':quarter,'comparison':comparison,'include_derived':include_derived},ctx)
 @mcp.tool(annotations=ANNOTATIONS)
 async def track_growing_earnings_company_count_ten_years(ctx:Context,comparison:Comparison='year_over_year',include_derived:bool=True)->dict:
-    """Return 40 quarters of counts of companies with increasing earnings, changes, reporting denominators and matched-cohort decomposition. Historical latest-revised filings, not point-in-time backtest data. One paid query."""
+    """Return 40 quarters of the percentage of companies with growing earnings, percentage-point changes, matched-cohort shares and supporting denominators. Historical latest-revised filings, not point-in-time backtest data. One paid query."""
     return await call('history',{'comparison':comparison,'include_derived':include_derived},ctx)
 @mcp.tool(annotations=ANNOTATIONS)
 async def inspect_earnings_count_contributors(ctx:Context,quarter:str|None=None,comparison:Comparison='year_over_year',include_derived:bool=True,status:Literal['increasing','decreasing','unchanged','unavailable']='increasing',limit:int=25,offset:int=0)->dict:
-    """Audit the companies behind an aggregate earnings count. Returns CIK, name, classification and filing references, not raw earnings history. Limit 1-100; paginated. One paid query."""
+    """Audit the companies behind the earnings-growth proportion. Returns CIK, name, classification and filing references, not raw earnings history. Limit 1-100; paginated. One paid query."""
     return await call('contributors',{'quarter':quarter,'comparison':comparison,'include_derived':include_derived,'status':status,'limit':limit,'offset':offset},ctx)
 if __name__=='__main__':mcp.run(transport='stdio')

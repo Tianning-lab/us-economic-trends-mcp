@@ -75,6 +75,33 @@ def test_history_window_and_comparison(snapshot):
     for quarter in ('2014Q3','2024Q4','bad'):
         with pytest.raises(analytics.InputError):analytics.latest(quarter,snapshot=snapshot)
 
+def test_share_can_rise_while_count_falls(snapshot):
+    template=copy.deepcopy(snapshot['entities']['1']);entities={}
+    for i in range(10):
+        item=copy.deepcopy(template)
+        if i>=5:
+            item['quarters']['2024Q2']['value']='0'
+            del item['quarters']['2024Q3']
+        elif i==4:item['quarters']['2024Q3']['value']='0'
+        entities[str(i)]=item
+    snapshot['entities']=entities
+    result=analytics.latest(snapshot=snapshot);r=result['result']
+    assert r['increasing_share_percent']==80
+    assert r['change_in_increasing_share_pp_vs_previous_quarter']==30
+    assert r['change_in_growing_company_count_vs_previous_quarter']==-1
+    assert r['matched_cohort']['increasing_share_percent_previous_quarter']==100
+    assert r['matched_cohort']['change_in_increasing_share_pp']==-20
+    assert '80.00%' in result['summary'] and '+30.00 percentage points' in result['summary']
+
+def test_empty_denominators_and_rounding(snapshot):
+    snapshot['entities']={};result=analytics.latest(snapshot=snapshot)
+    assert result['result']['increasing_share_percent'] is None
+    assert result['result']['change_in_increasing_share_pp_vs_previous_quarter'] is None
+    assert result['result']['matched_cohort']['change_in_increasing_share_pp'] is None
+    assert 'Unavailable' in result['summary']
+    assert analytics.share_change(1,3,1,6)==16.6667
+    assert analytics.share_change(0,3,1,3)==-33.3333
+
 def test_auth_success_billing_and_invalid_request(snapshot,tmp_path,monkeypatch):
     monkeypatch.setattr(analytics,'load',lambda:snapshot)
     cfg=tmp_path/'channels.json';cfg.write_text(json.dumps({'tokens':{'test':'test-only'}}));monkeypatch.setenv('EARNINGS_CHANNEL_CONFIG',str(cfg))

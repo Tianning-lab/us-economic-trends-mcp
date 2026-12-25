@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "NWCA Quarterly Earnings Growth Company Count",
+    "name": "NWCA Share of Companies With Growing Earnings",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Count SEC companies with growing quarterly earnings and track 40 quarters of changes. Year-over-year default; quarter-over-quarter supported. Free fixed sample. Live requests use Apify at $0.01 per successful query; keep your Apify token private. SEC source data is free. Reporting denominator and latest-revision limitations are included."
+    "description": "Percentage of comparable SEC reporters with growing earnings and 40 quarters of percentage-point changes. Year-over-year default; quarter-over-quarter supported. Free fixed sample. Live requests use Apify at $0.01 per successful query; keep your Apify token private. SEC source data is free. Reporting denominator and latest-revision limitations are included."
   },
   "variable": [
     {

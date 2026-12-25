@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Quarterly Earnings Growth Company Count API",
-    "description": "Counts SEC reporting companies with increasing quarterly earnings and tracks changes over ten years. Includes reporting denominators, growth shares, matched-cohort changes and filing evidence. $0.01 per successful query. Original SEC data is free.",
-    "version": "1.0.0"
+    "title": "Share of Companies With Growing Earnings API",
+    "description": "Measures the percentage of comparable SEC reporters with increasing quarterly earnings and its change over ten years. Changes are in percentage points; includes matched-cohort shares, denominators and filing evidence. $0.01 per successful query. Original SEC data is free.",
+    "version": "1.1.0"
   },
   "paths": {
     "/coverage": {
