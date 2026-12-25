@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.nwc-advisory.api/us-economic-trends",
+  "title": "US Inflation, Jobs and Interest Rate Trends",
+  "description": "US inflation, hiring and Treasury yield trends, medians, historical comparisons and yield-curve analysis.",
+  "version": "1.0.0",
+  "websiteUrl": "https://api.nwc-advisory.com/economic-data/",
+  "repository": {"url":"https://github.com/Tianning-lab/us-economic-trends-mcp","source":"github"},
+  "remotes": [{"type":"streamable-http","url":"https://api.nwc-advisory.com/economic-data/mcp","headers":[{"name":"X-RapidAPI-Key","description":"Your RapidAPI key with an active NWCA economic trends subscription. Catalog is free; analytics use paid allowance.","isRequired":false,"isSecret":true}]}]
+}

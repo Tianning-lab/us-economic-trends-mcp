@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "US Inflation, Jobs and Interest Rate Trends API - NWCA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Free discovery and dated sample, followed by subscribed requests. Set your own RapidAPI host and key. Preserve each source date and unit."
+  },
+  "variable": [
+    {
+      "key": "rapidapiHost",
+      "value": ""
+    },
+    {
+      "key": "rapidapiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Indicator catalog",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://api.nwc-advisory.com/economic-data/indicators"
+      }
+    },
+    {
+      "name": "Fixed analytics sample",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://api.nwc-advisory.com/economic-data/sample"
+      }
+    },
+    {
+      "name": "Inflation trend summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidapiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "{{rapidapiHost}}"
+          }
+        ],
+        "url": "https://{{rapidapiHost}}/summary?category=inflation"
+      }
+    },
+    {
+      "name": "Hiring trend and median",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidapiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "{{rapidapiHost}}"
+          }
+        ],
+        "url": "https://{{rapidapiHost}}/indicators/payroll_employment/analysis?window=12"
+      }
+    },
+    {
+      "name": "Treasury yield curve analysis",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidapiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "{{rapidapiHost}}"
+          }
+        ],
+        "url": "https://{{rapidapiHost}}/yield-curve?window=63"
+      }
+    }
+  ]
+}

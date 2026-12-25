@@ -1,0 +1,285 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "US Inflation, Jobs and Interest Rate Trends API",
+    "description": "Calculated US inflation, hiring, unemployment and interest rate trends, historical medians, ranges and percentile ranks. Plain-English summaries with explicit windows, dates, source attribution and missing-data warnings. Direct BLS and US Treasury sources. Descriptive analytics, not forecasts; no raw time-series downloads.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Health",
+        "operationId": "health_economic_data_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/indicators": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Indicators",
+        "operationId": "listEconomicIndicators",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sample": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Sample",
+        "operationId": "getEconomicDataSample",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "Summary",
+        "description": "Compare current measures with historical medians and recent trend blocks. No raw series.",
+        "operationId": "getEconomicTrendSummary",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "inflation",
+                    "jobs",
+                    "interest_rates"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/indicators/{indicator}/analysis": {
+      "get": {
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "Analysis",
+        "description": "Return trend, median, range, percentile rank and a plain-English explanation for one measure.",
+        "operationId": "analyzeEconomicIndicator",
+        "parameters": [
+          {
+            "name": "indicator",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Indicator"
+            }
+          },
+          {
+            "name": "window",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Monthly: 6, 12 or 24 calendar months (default 12). Daily: 42, 63, 126 or 252 source observations (default 63).",
+              "title": "Window"
+            },
+            "description": "Monthly: 6, 12 or 24 calendar months (default 12). Daily: 42, 63, 126 or 252 source observations (default 63)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/yield-curve": {
+      "get": {
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "Yield Curve",
+        "description": "Analyze the 10-year minus 2-year spread, inversion frequency, median and trend.",
+        "operationId": "analyzeTreasuryYieldCurve",
+        "parameters": [
+          {
+            "name": "window",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "42, 63, 126 or 252 published daily observations.",
+              "default": 63,
+              "title": "Window"
+            },
+            "description": "42, 63, 126 or 252 published daily observations."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.nwc-advisory.com/economic-data"
+    }
+  ]
+}
