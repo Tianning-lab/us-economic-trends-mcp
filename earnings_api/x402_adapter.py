@@ -3,9 +3,6 @@ from pathlib import Path
 from datetime import datetime,timezone
 from fastapi import Request
 from starlette.responses import JSONResponse
-from x402.extensions.bazaar import OutputConfig,declare_discovery_extension
-from x402.http import PaymentOption
-from x402.http.types import RouteConfig
 PREFIX='/agent-payments/earnings'
 COMMON={'comparison':{'type':'string','enum':['year_over_year','quarter_over_quarter']},'include_derived':{'type':'boolean'}}
 QUARTER={'type':'string','pattern':r'^\d{4}Q[1-4]$'}
@@ -14,6 +11,9 @@ DEFINITIONS={
  'history':{'description':'Forty quarters of earnings-growth percentages and percentage-point changes, with matched-cohort shares and comparable reporting denominators.','properties':COMMON,'example':{'comparison':'year_over_year'}},
  'contributors':{'description':'Audit companies behind the earnings-growth proportion with classifications and SEC filing references. No raw financial history.','properties':{**COMMON,'quarter':QUARTER,'status':{'type':'string','enum':['increasing','decreasing','unchanged','unavailable']},'limit':{'type':'integer','minimum':1,'maximum':100},'offset':{'type':'integer','minimum':0}},'example':{'status':'increasing','limit':25}},
 }
+METRIC={'type':'string','enum':['revenue_growth','operating_margin_improvement','narrowing_losses']}
+DEFINITIONS['performance/latest']={'description':'Share of companies with growing revenue, improving operating profit margins, or narrowing net losses. Select metric; separate denominators, median revenue/margin changes and recovery categories. Descriptive, not causal attribution.','properties':{**COMMON,'quarter':QUARTER,'metric':METRIC},'example':{'metric':'revenue_growth','comparison':'year_over_year'}}
+DEFINITIONS['performance/history']={'description':'Ten-year quarterly percentages for revenue growth, operating margin improvement or narrowing losses. Includes matched-company shares and percentage-point changes. Select metric; operating margin uses US-GAAP operating income.','properties':{**COMMON,'metric':METRIC},'example':{'metric':'operating_margin_improvement','comparison':'year_over_year'}}
 for d in DEFINITIONS.values():d['schema']={'type':'object','properties':d['properties'],'additionalProperties':False}
 def validate(key,items):
     from jsonschema import Draft202012Validator
@@ -31,6 +31,9 @@ def validate(key,items):
         if not last-39<=qi<=last:raise ValueError('Quarter outside current ten-year window.')
     return values
 def install(app,routes,manifest,http_client,network,receiver,private):
+    from x402.extensions.bazaar import OutputConfig,declare_discovery_extension
+    from x402.http import PaymentOption
+    from x402.http.types import RouteConfig
     token=(Path(private)/'earnings_token').read_text().strip()
     if not token:raise RuntimeError('Missing earnings channel credential.')
     for name,d in DEFINITIONS.items():

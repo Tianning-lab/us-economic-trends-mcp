@@ -102,6 +102,91 @@
           }
         }
       }
+    },
+    {
+      "name": "Free revenue, margin and loss coverage",
+      "request": {
+        "method": "GET",
+        "url": "https://api.nwc-advisory.com/earnings-growth/performance/coverage"
+      }
+    },
+    {
+      "name": "Paid revenue growth history via Apify ($0.01)",
+      "request": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nwca~quarterly-earnings-growth-count/run-sync-get-dataset-items?maxTotalChargeUsd=0.01&timeout=60&memory=128",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"live\",\n  \"operation\": \"performance_history\",\n  \"metric\": \"revenue_growth\",\n  \"comparison\": \"year_over_year\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Paid operating margin improvement history via Apify ($0.01)",
+      "request": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nwca~quarterly-earnings-growth-count/run-sync-get-dataset-items?maxTotalChargeUsd=0.01&timeout=60&memory=128",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"live\",\n  \"operation\": \"performance_history\",\n  \"metric\": \"operating_margin_improvement\",\n  \"comparison\": \"year_over_year\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Paid narrowing losses history via Apify ($0.01)",
+      "request": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nwca~quarterly-earnings-growth-count/run-sync-get-dataset-items?maxTotalChargeUsd=0.01&timeout=60&memory=128",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"live\",\n  \"operation\": \"performance_history\",\n  \"metric\": \"narrowing_losses\",\n  \"comparison\": \"year_over_year\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
     }
   ]
 }

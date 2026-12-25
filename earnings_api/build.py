@@ -25,9 +25,9 @@ def select(rows):
     if len({r['value'] for r in chosen})!=1:return None
     return chosen[0]
 
-def extract(entity,minimum,maximum,cutoff):
+def extract(entity,minimum,maximum,cutoff,concepts=None):
     candidates=defaultdict(list);reporting=set();counts=Counter()
-    for rank,(taxonomy,tag,basis) in enumerate(CONCEPTS):
+    for rank,(taxonomy,tag,basis) in enumerate(CONCEPTS if concepts is None else concepts):
         concept=entity.get('facts',{}).get(taxonomy,{}).get(tag,{})
         for currency,rows in concept.get('units',{}).items():
             if not re.fullmatch('[A-Z]{3}',currency):continue

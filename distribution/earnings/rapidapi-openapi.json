@@ -3,7 +3,7 @@
   "info": {
     "title": "Share of Companies With Growing Earnings API",
     "description": "Measures the percentage of comparable SEC reporters with increasing quarterly earnings and its change over ten years. Changes are in percentage points; includes matched-cohort shares, denominators and filing evidence. $0.01 per successful query. Original SEC data is free.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "paths": {
     "/coverage": {
@@ -231,6 +231,161 @@
               "minimum": 0,
               "default": 0,
               "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calculated analytics or free discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/performance/coverage": {
+      "get": {
+        "tags": [
+          "Financial performance"
+        ],
+        "summary": "Performance Coverage",
+        "operationId": "listFinancialPerformanceCoverage",
+        "responses": {
+          "200": {
+            "description": "Calculated analytics or free discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/performance/latest": {
+      "get": {
+        "tags": [
+          "Financial performance"
+        ],
+        "summary": "Performance Latest",
+        "operationId": "getCompanyFinancialPerformanceShare",
+        "parameters": [
+          {
+            "name": "metric",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "revenue_growth",
+                "operating_margin_improvement",
+                "narrowing_losses"
+              ],
+              "type": "string",
+              "default": "revenue_growth",
+              "title": "Metric"
+            }
+          },
+          {
+            "name": "quarter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 6,
+              "nullable": true
+            }
+          },
+          {
+            "name": "comparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "year_over_year",
+                "quarter_over_quarter"
+              ],
+              "type": "string",
+              "default": "year_over_year",
+              "title": "Comparison"
+            }
+          },
+          {
+            "name": "include_derived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Derived"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calculated analytics or free discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/performance/history": {
+      "get": {
+        "tags": [
+          "Financial performance"
+        ],
+        "summary": "Performance History",
+        "operationId": "getCompanyFinancialPerformanceShareHistory",
+        "parameters": [
+          {
+            "name": "metric",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "revenue_growth",
+                "operating_margin_improvement",
+                "narrowing_losses"
+              ],
+              "type": "string",
+              "default": "revenue_growth",
+              "title": "Metric"
+            }
+          },
+          {
+            "name": "comparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "year_over_year",
+                "quarter_over_quarter"
+              ],
+              "type": "string",
+              "default": "year_over_year",
+              "title": "Comparison"
+            }
+          },
+          {
+            "name": "include_derived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Derived"
             }
           }
         ],

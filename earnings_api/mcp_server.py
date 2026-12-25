@@ -39,4 +39,31 @@ async def track_growing_earnings_company_count_ten_years(ctx:Context,comparison:
 async def inspect_earnings_count_contributors(ctx:Context,quarter:str|None=None,comparison:Comparison='year_over_year',include_derived:bool=True,status:Literal['increasing','decreasing','unchanged','unavailable']='increasing',limit:int=25,offset:int=0)->dict:
     """Audit the companies behind the earnings-growth proportion. Returns CIK, name, classification and filing references, not raw earnings history. Limit 1-100; paginated. One paid query."""
     return await call('contributors',{'quarter':quarter,'comparison':comparison,'include_derived':include_derived,'status':status,'limit':limit,'offset':offset},ctx)
+@mcp.tool(annotations=ANNOTATIONS)
+def list_revenue_margin_and_loss_coverage()->dict:
+    """Free: check revenue growth, operating profit margin and narrowing-loss definitions, denominators, source dates, coverage and price."""
+    from .performance import coverage
+    return coverage()
+
+async def performance_call(metric,history,quarter,comparison,include_derived,ctx):
+    if history and quarter is not None:raise ToolError('quarter cannot be combined with history=true.')
+    params={'metric':metric,'comparison':comparison,'include_derived':include_derived}
+    if not history:params['quarter']=quarter
+    return await call('performance/'+('history' if history else 'latest'),params,ctx)
+
+@mcp.tool(annotations=ANNOTATIONS)
+async def share_of_companies_with_growing_revenue(ctx:Context,history:bool=False,quarter:str|None=None,comparison:Comparison='year_over_year',include_derived:bool=True)->dict:
+    """Percentage of comparable companies with higher quarterly revenue; median company revenue growth and matched-company changes. Set history=true for 40 quarters. Nominal, not organic/inflation-adjusted growth. $0.01 per successful query."""
+    return await performance_call('revenue_growth',history,quarter,comparison,include_derived,ctx)
+
+@mcp.tool(annotations=ANNOTATIONS)
+async def share_of_companies_with_improving_operating_margins(ctx:Context,history:bool=False,quarter:str|None=None,comparison:Comparison='year_over_year',include_derived:bool=True)->dict:
+    """Percentage with higher operating income / revenue. Positive revenue and aligned fiscal periods required. Returns median margin change in percentage points. Standard US-GAAP operating-income coverage; not net margin. history=true returns 40 quarters. $0.01 per successful query."""
+    return await performance_call('operating_margin_improvement',history,quarter,comparison,include_derived,ctx)
+
+@mcp.tool(annotations=ANNOTATIONS)
+async def share_of_loss_making_companies_with_narrowing_losses(ctx:Context,history:bool=False,quarter:str|None=None,comparison:Comparison='year_over_year',include_derived:bool=True)->dict:
+    """Among previously loss-making companies, percentage whose quarterly net losses narrowed but remain negative. Separately reports break-even/profit recoveries, widening and unchanged losses. history=true returns 40 quarters. Descriptive, not causal attribution. $0.01 per successful query."""
+    return await performance_call('narrowing_losses',history,quarter,comparison,include_derived,ctx)
+
 if __name__=='__main__':mcp.run(transport='stdio')

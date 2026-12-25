@@ -20,11 +20,13 @@
       "enum": [
         "latest",
         "history",
-        "contributors"
+        "contributors",
+        "performance_latest",
+        "performance_history"
       ],
       "default": "latest",
       "editor": "select",
-      "description": "Latest earnings-growth percentage, entire 40-quarter share history, or supporting company evidence."
+      "description": "Earnings breadth or revenue growth, operating margin and narrowing-loss analysis."
     },
     "comparison": {
       "title": "Earnings comparison",
@@ -78,6 +80,18 @@
       "minimum": 0,
       "editor": "number",
       "description": "Pagination offset for contributors."
+    },
+    "metric": {
+      "title": "Financial performance metric",
+      "type": "string",
+      "enum": [
+        "revenue_growth",
+        "operating_margin_improvement",
+        "narrowing_losses"
+      ],
+      "default": "revenue_growth",
+      "editor": "select",
+      "description": "Used for performance_latest and performance_history only. Separate denominators; descriptive measures, not causal attribution."
     }
   },
   "required": [

@@ -62,3 +62,8 @@ pytest tests/test_earnings_count.py
 ```
 
 Every response identifies the source hash, retrieval timestamp and methodology version. Daily refresh is atomic; a failed download leaves the previous snapshot available with its timestamp and stale flag.
+
+
+## Revenue, margin and loss recovery
+
+Three additional percentage measures now available through `/performance/latest`, `/performance/history`, and three dedicated MCP tools. See [definitions and integration guide](PERFORMANCE.md). Price remains $0.01 per successful query.

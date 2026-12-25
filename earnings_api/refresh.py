@@ -19,6 +19,8 @@ def refresh():
                 if expected and size!=expected:raise RuntimeError('Incomplete SEC bulk archive.')
         # build writes the snapshot atomically only after every archive member is read.
         build(archive,root/'snapshot.json',datetime.now(timezone.utc).date())
+        from .build_performance import build as build_performance
+        build_performance(archive,root/'performance.json',datetime.now(timezone.utc).date())
     finally:
         archive.unlink(missing_ok=True)
 if __name__=='__main__':refresh()
