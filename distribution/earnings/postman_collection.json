@@ -2,7 +2,8 @@
   "info": {
     "name": "NWCA Share of Companies With Growing Earnings",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Percentage of comparable SEC reporters with growing earnings and 40 quarters of percentage-point changes. Year-over-year default; quarter-over-quarter supported. Free fixed sample. Live requests use Apify at $0.01 per successful query; keep your Apify token private. SEC source data is free. Reporting denominator and latest-revision limitations are included."
+    "description": "NWCA earnings and revenue growth shares, operating margin improvement and narrowing losses. Ten-year histories, percentage-point changes, medians and matched-company coverage. Live Apify queries cost 0.01 USD per successful request. Free SEC source data. Latest-revised history, not point-in-time vintages. Documentation: https://api.nwc-advisory.com/earnings-growth/",
+    "_postman_id": "5e9dccd4-000f-4b5c-a2df-662a14d5929a"
   },
   "variable": [
     {
