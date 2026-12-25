@@ -1,0 +1,87 @@
+{
+  "title": "Quarterly earnings growth count",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "enum": [
+        "sample",
+        "live"
+      ],
+      "default": "sample",
+      "editor": "select",
+      "description": "Free dated sample or live analytics at $0.01 per successful request."
+    },
+    "operation": {
+      "title": "Operation",
+      "type": "string",
+      "enum": [
+        "latest",
+        "history",
+        "contributors"
+      ],
+      "default": "latest",
+      "editor": "select",
+      "description": "Latest count, entire 40-quarter history, or supporting company evidence."
+    },
+    "comparison": {
+      "title": "Earnings comparison",
+      "type": "string",
+      "enum": [
+        "year_over_year",
+        "quarter_over_quarter"
+      ],
+      "default": "year_over_year",
+      "editor": "select",
+      "description": "Compare with the same quarter last year, or the previous quarter."
+    },
+    "quarter": {
+      "title": "Quarter (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "YYYYQ1 through YYYYQ4, within the current 40-quarter window. Latest completed quarter by default; ignored for history."
+    },
+    "include_derived": {
+      "title": "Include derived fourth quarters",
+      "type": "boolean",
+      "default": true,
+      "description": "Include annual minus nine-month quarters; their count and limitations are returned."
+    },
+    "status": {
+      "title": "Contributor status",
+      "type": "string",
+      "enum": [
+        "increasing",
+        "decreasing",
+        "unchanged",
+        "unavailable"
+      ],
+      "default": "increasing",
+      "editor": "select",
+      "description": "Classification filter for contributors only."
+    },
+    "limit": {
+      "title": "Company page size",
+      "type": "integer",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number",
+      "description": "Contributor rows per request (1-100)."
+    },
+    "offset": {
+      "title": "Company page offset",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "editor": "number",
+      "description": "Pagination offset for contributors."
+    }
+  },
+  "required": [
+    "mode",
+    "operation"
+  ]
+}

@@ -4,6 +4,8 @@
 
 Also available: [Company Revenue, Profit and Cash Flow Trends](COMPANY-FINANCIAL-TRENDS.md), calculated from free SEC filings with source evidence, revision flags and annual comparisons.
 
+New: [Quarterly Earnings Growth Company Count](earnings_api/README.md) counts SEC reporters with improving quarterly earnings and tracks 40 quarters of changes, growth shares and reporting coverage. [Try the free example](https://api.nwc-advisory.com/earnings-growth/sample) or [use Apify](https://apify.com/nwca/quarterly-earnings-growth-count).
+
 - [Documentation](https://api.nwc-advisory.com/economic-data/docs)
 - [Free fixed analytics sample](https://api.nwc-advisory.com/economic-data/sample)
 - [Coverage](https://api.nwc-advisory.com/economic-data/indicators)

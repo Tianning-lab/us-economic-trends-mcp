@@ -1,0 +1,257 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Quarterly Earnings Growth Company Count API",
+    "description": "Counts SEC reporting companies with increasing quarterly earnings and tracks changes over ten years. Includes reporting denominators, growth shares, matched-cohort changes and filing evidence. $0.01 per successful query. Original SEC data is free.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/coverage": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Coverage",
+        "operationId": "listQuarterlyEarningsCountCoverage",
+        "responses": {
+          "200": {
+            "description": "Calculated analytics or free discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sample": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Sample",
+        "operationId": "getQuarterlyEarningsCountSample",
+        "responses": {
+          "200": {
+            "description": "Calculated analytics or free discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/latest": {
+      "get": {
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "Latest",
+        "operationId": "countCompaniesWithGrowingQuarterlyEarnings",
+        "parameters": [
+          {
+            "name": "quarter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 6,
+              "nullable": true
+            }
+          },
+          {
+            "name": "comparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "year_over_year",
+                "quarter_over_quarter"
+              ],
+              "type": "string",
+              "default": "year_over_year",
+              "title": "Comparison"
+            }
+          },
+          {
+            "name": "include_derived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Derived"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calculated analytics or free discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/history": {
+      "get": {
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "History",
+        "operationId": "trackGrowingEarningsCompanyCountTenYears",
+        "parameters": [
+          {
+            "name": "comparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "year_over_year",
+                "quarter_over_quarter"
+              ],
+              "type": "string",
+              "default": "year_over_year",
+              "title": "Comparison"
+            }
+          },
+          {
+            "name": "include_derived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Derived"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calculated analytics or free discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contributors": {
+      "get": {
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "Contributors",
+        "operationId": "inspectEarningsCountContributors",
+        "parameters": [
+          {
+            "name": "quarter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 6,
+              "nullable": true
+            }
+          },
+          {
+            "name": "comparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "year_over_year",
+                "quarter_over_quarter"
+              ],
+              "type": "string",
+              "default": "year_over_year",
+              "title": "Comparison"
+            }
+          },
+          {
+            "name": "include_derived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Derived"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "increasing",
+                "decreasing",
+                "unchanged",
+                "unavailable"
+              ],
+              "type": "string",
+              "default": "increasing",
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calculated analytics or free discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.nwc-advisory.com/earnings-growth"
+    }
+  ]
+}

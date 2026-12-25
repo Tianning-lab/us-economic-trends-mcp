@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "NWCA Quarterly Earnings Growth Company Count",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Count SEC companies with growing quarterly earnings and track 40 quarters of changes. Year-over-year default; quarter-over-quarter supported. Free fixed sample. Live requests use Apify at $0.01 per successful query; keep your Apify token private. SEC source data is free. Reporting denominator and latest-revision limitations are included."
+  },
+  "variable": [
+    {
+      "key": "apifyToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Free coverage",
+      "request": {
+        "method": "GET",
+        "url": "https://api.nwc-advisory.com/earnings-growth/coverage"
+      }
+    },
+    {
+      "name": "Free fixed sample",
+      "request": {
+        "method": "GET",
+        "url": "https://api.nwc-advisory.com/earnings-growth/sample"
+      }
+    },
+    {
+      "name": "Paid latest via Apify ($0.01)",
+      "request": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nwca~quarterly-earnings-growth-count/run-sync-get-dataset-items?maxTotalChargeUsd=0.01&timeout=60&memory=128",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"live\",\n  \"operation\": \"latest\",\n  \"comparison\": \"year_over_year\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Paid history via Apify ($0.01)",
+      "request": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nwca~quarterly-earnings-growth-count/run-sync-get-dataset-items?maxTotalChargeUsd=0.01&timeout=60&memory=128",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"live\",\n  \"operation\": \"history\",\n  \"comparison\": \"year_over_year\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Paid contributors via Apify ($0.01)",
+      "request": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nwca~quarterly-earnings-growth-count/run-sync-get-dataset-items?maxTotalChargeUsd=0.01&timeout=60&memory=128",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"live\",\n  \"operation\": \"contributors\",\n  \"comparison\": \"year_over_year\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
