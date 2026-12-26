@@ -12,6 +12,10 @@ New: [Share of Companies With Growing Earnings](earnings_api/README.md) measures
 - [OpenAPI](https://api.nwc-advisory.com/economic-data/openapi.json)
 - MCP: `https://api.nwc-advisory.com/economic-data/mcp`
 
+## Run a research-agent workflow
+
+[Download the runnable starter and follow the tutorial](https://api.nwc-advisory.com/tutorials/agent-workflows.html). Start offline with a dated inflation sample, preserve source dates and limitations, then expose the saved evidence to an MCP agent. An optional live payroll-analysis request requires your own RapidAPI key and explicit billing opt-in. The fixed sample is not current payroll data.
+
 ## Questions this API answers
 
 - Is US inflation rising or falling compared with the preceding three months?
