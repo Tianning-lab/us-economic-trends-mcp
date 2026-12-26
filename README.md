@@ -102,3 +102,7 @@ python -m economic_api.mcp_server
 For subscribed stdio use, configure `RAPIDAPI_KEY` and `RAPIDAPI_HOST` in your private environment. HTTP service: `uvicorn economic_api.app:app --host 127.0.0.1 --port 8196`. Local channel configuration is supplied by `ECON_CHANNEL_CONFIG`; without it paid origin calls fail closed. Source snapshots, credentials and operational scripts are excluded from this repository.
 
 Run tests with `python -m pytest -q`. Import [the Postman collection](distribution/postman_collection.json) to inspect the free examples and configured marketplace requests.
+
+## License
+
+The published code is licensed under the [MIT License](LICENSE). This software license does not provide credentials, a subscription, or free access to NWCA hosted APIs. Hosted service pricing and applicable source-data terms remain separate. Third-party dependencies retain their own licenses.
